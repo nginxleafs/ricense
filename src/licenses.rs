@@ -79,7 +79,9 @@ pub static LICENSES: [&str; 33] = [
 
 pub fn collect_license_text(license_type: &str) -> anyhow::Result<&str> {
     let Some(license_text) = get_license(license_type) else {
-        anyhow::bail!(format!("Unknown license type: {}", license_type))
+        anyhow::bail!(
+            "Unknown license: {license_type}\nSee all available licenses with 'ricense list'"
+        )
     };
     Ok(license_text)
 }
@@ -89,8 +91,10 @@ pub fn create_license(license_path: &str, license_text: &str) -> anyhow::Result<
     if dst_path.exists() && dst_path.is_dir() {
         dst_path = dst_path.join("LICENSE");
     }
-    write(&dst_path, license_text).context(format!(
-        "Failed to write license to path: {}",
-        dst_path.display()
-    ))
+    write(&dst_path, license_text).with_context(|| {
+        format!(
+            "Failed to write license file to path: {}",
+            dst_path.display()
+        )
+    })
 }

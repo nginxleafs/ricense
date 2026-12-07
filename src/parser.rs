@@ -10,10 +10,13 @@ pub struct Args {
 pub enum Command {
     List,
     Create {
-        #[arg(help = "The type of preferred license, for example MIT.")]
+        #[arg(help = "The preferred license type, e.g. MIT")]
         license_type: String,
 
-        #[arg(default_value = "LICENSE", help = "Path you want license to be saved.")]
+        #[arg(
+            default_value = "LICENSE",
+            help = "Path where the license will be saved"
+        )]
         license_file: String,
     },
 }
